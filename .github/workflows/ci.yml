@@ -98,7 +98,8 @@ jobs:
       - name: Setup
         run: |
           pip install frappe-bench
-          bench init --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
+          bench init --frappe-branch v16.68.0 --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
+          test "$(git -C ~/frappe-bench/apps/frappe rev-parse HEAD)" = "1e59ebb8121933131de8bea83d58e8e6c80ac43b"
 
       - name: Install
         working-directory: /home/runner/frappe-bench
